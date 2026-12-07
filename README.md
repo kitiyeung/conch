@@ -93,15 +93,21 @@ plugin's listener on its network.
 **You need** an OpenClaw gateway at 2026.11.4 or later, running on Node.js 24.22.1 or later (the plugin's `engines`;
 `node -v` on the gateway machine), and a BUSY Bar on a network that can reach the gateway machine.
 
-1. **Plugin.** Download `kitiyeung-openclaw-conch-<version>.tgz` from the repo's
-   [Releases page](https://github.com/kitiyeung/conch/releases) (the "Conch plugin" release), then on the
-   gateway machine:
+1. **Plugin.** One line on the gateway machine, from ClawHub:
+
+   ```sh
+   openclaw plugins install clawhub:@kitiyeung/openclaw-conch
+   ```
+
+   Or download `kitiyeung-openclaw-conch-<version>.tgz` from the repo's
+   [Releases page](https://github.com/kitiyeung/conch/releases) (the "Conch plugin" release) and install the
+   file:
 
    ```sh
    openclaw plugins install ./kitiyeung-openclaw-conch-0.1.0.tgz --accept-capabilities --force
    ```
 
-   Both flags are needed: without `--force` OpenClaw cancels, because the file isn't from ClawHub; without
+   For the file, both flags are needed: without `--force` OpenClaw cancels, because the file isn't from ClawHub; without
    `--accept-capabilities` it stops and asks for consent. OpenClaw also warns that it can't verify where the plugin
    came from (`provenance-invalid`) and that the plugin id `clawpad` differs from the package name; both are expected
    for a file install. The plugin is enabled once installed; restart the gateway so it loads
