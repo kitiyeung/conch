@@ -233,6 +233,10 @@ running `timeoutS` + 30 seconds after it left the queue ends on the Bar as "No a
 - Not yet tried on a physical Bar: wheel direction, sound volume and how readable six lines of the small font are at
   desk distance.
 
+## Contributing
+
+Issues and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## License
 
 MIT. See [LICENSE](LICENSE).
