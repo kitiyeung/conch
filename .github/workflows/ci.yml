@@ -1,0 +1,59 @@
+name: CI (Conch)
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  bar-app:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: bar-app
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: bar-app/.nvmrc
+          cache: npm
+          cache-dependency-path: bar-app/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+
+  openclaw-plugin:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: openclaw-plugin
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: openclaw-plugin/package-lock.json
+      - run: npm ci --ignore-scripts
+      - run: npm run typecheck
+      - name: Test with coverage
+        run: npm run test:coverage
+      - run: npm run build
+      - name: Pack the installable plugin (what `openclaw plugins install` takes)
+        run: npm pack
+      - uses: actions/upload-artifact@v4
+        with:
+          name: conch-openclaw-plugin
+          path: openclaw-plugin/kitiyeung-openclaw-conch-*.tgz
+          if-no-files-found: error
+      # ClawHub's own checks, offline and without a login. Nothing is
+      # published.
+      - name: ClawHub package checks (Plugin Inspector, publish dry run)
+        run: |
+          npx --yes clawhub@0.27.0 package validate . --out "$RUNNER_TEMP/clawhub-reports" --openclaw-version 2026.11.4
+          npx --yes clawhub@0.27.0 package publish . --family code-plugin --dry-run

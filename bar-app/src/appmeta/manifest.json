@@ -1,0 +1,9 @@
+{
+  "format_version": 1,
+  "id": "io.github.kitiyeung.conch",
+  "name": "Conch",
+  "version": "0.1.0",
+  "api_version": "27.14.0",
+  "description": "A remote for your OpenClaw agents: turn the wheel to pick an ask, press Start, read the answer on the back.",
+  "author": "Kit"
+}
