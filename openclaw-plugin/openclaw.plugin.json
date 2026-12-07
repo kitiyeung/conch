@@ -1,0 +1,79 @@
+{
+  "id": "clawpad",
+  "name": "Conch",
+  "description": "Your BUSY Bar as a remote for your agents: turn the wheel to pick an ask, press Start, read the answer on the back.",
+  "categories": [
+    "productivity"
+  ],
+  "contracts": {
+    "tools": [
+      "clawpad_status",
+      "clawpad_set_pads"
+    ]
+  },
+  "activation": {
+    "onStartup": true
+  },
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "listen": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "host": { "type": "string", "default": "0.0.0.0" },
+          "port": { "type": "integer", "minimum": 0, "maximum": 65535, "default": 18795 },
+          "token": { "type": "string", "default": "" }
+        }
+      },
+      "agents": {
+        "type": "array",
+        "items": { "type": "string" },
+        "default": []
+      },
+      "pads": {
+        "type": "array",
+        "maxItems": 12,
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["label", "prompt"],
+          "properties": {
+            "id": { "type": "string", "maxLength": 32 },
+            "label": { "type": "string", "minLength": 1, "maxLength": 18 },
+            "public": { "type": "string", "maxLength": 10 },
+            "prompt": { "type": "string", "minLength": 1, "maxLength": 2000 },
+            "agent": { "type": "string", "maxLength": 32 }
+          }
+        }
+      },
+      "timeoutSeconds": { "type": "integer", "minimum": 10, "maximum": 900, "default": 180 },
+      "maxLines": { "type": "integer", "minimum": 6, "maximum": 200, "default": 60 },
+      "session": { "type": "string", "enum": ["daily", "fresh"], "default": "daily" }
+    }
+  },
+  "uiHints": {
+    "listen.host": { "label": "Listener host", "placeholder": "0.0.0.0" },
+    "listen.port": { "label": "Listener port", "placeholder": "18795" },
+    "listen.token": {
+      "label": "Listener token",
+      "sensitive": true,
+      "help": "Empty: one is generated and kept in the plugin's state folder. At least 16 characters; a shorter one is ignored."
+    },
+    "agents": {
+      "label": "Agents the Bar can pick",
+      "help": "Empty: every agent configured in OpenClaw. Long-press OK on the Bar to switch."
+    },
+    "pads": {
+      "label": "Pads",
+      "help": "Empty: the presets (Brief me, What's next?, Triage inbox, Summarise today, Standup notes). Agents can change them with clawpad_set_pads."
+    },
+    "timeoutSeconds": { "label": "Longest ask, in seconds" },
+    "maxLines": { "label": "Longest answer, in lines" },
+    "session": {
+      "label": "Session",
+      "help": "daily: one Conch session per agent per day, so follow-up asks have context. fresh: a new session every time."
+    }
+  }
+}

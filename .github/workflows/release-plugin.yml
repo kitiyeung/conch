@@ -1,0 +1,40 @@
+name: Release the Conch plugin
+
+# Push a tag like conch-plugin-v0.1.0 (matching openclaw-plugin/package.json) to publish a GitHub
+# release with the packed plugin attached. The prefix keeps it apart from Clawback's plugin-v* tags. Users then
+# install it without cloning or building:
+#   openclaw plugins install ./kitiyeung-openclaw-conch-0.1.0.tgz --accept-capabilities --force
+on:
+  push:
+    tags: ["conch-plugin-v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: openclaw-plugin
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: openclaw-plugin/package-lock.json
+      - run: npm ci --ignore-scripts
+      - name: The tag must match the package version
+        run: test "conch-plugin-v$(node -p "require('./package.json').version")" = "$GITHUB_REF_NAME"
+      - run: npm run typecheck
+      - run: npm run test:coverage
+      - run: npm run build
+      - run: npm pack
+      - name: Publish the release with the packed plugin
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" kitiyeung-openclaw-conch-*.tgz \
+            --title "Conch plugin ${GITHUB_REF_NAME#conch-plugin-v}" \
+            --notes "OpenClaw plugin for Conch (needs Node 24.22.1+ and OpenClaw 2026.11.4+ on the gateway). Install: download the .tgz, then run openclaw plugins install ./<file>.tgz --accept-capabilities --force and restart the gateway. Setup: README.md, Set it up."

@@ -1,0 +1,64 @@
+{
+  "name": "@kitiyeung/openclaw-conch",
+  "version": "0.1.0",
+  "description": "OpenClaw plugin for Conch: your BUSY Bar as a remote for your agents.",
+  "keywords": [
+    "openclaw",
+    "openclaw-plugin",
+    "busy-bar",
+    "remote",
+    "agents",
+    "conch"
+  ],
+  "homepage": "https://github.com/kitiyeung/conch/tree/main#readme",
+  "bugs": {
+    "url": "https://github.com/kitiyeung/conch/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kitiyeung/conch.git",
+    "directory": "openclaw-plugin"
+  },
+  "author": "kitiyeung (https://github.com/kitiyeung)",
+  "type": "module",
+  "license": "MIT",
+  "files": [
+    "dist/**/*.js",
+    "openclaw.plugin.json"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "tsc -p tsconfig.test.json && node --test \".test-build/test/*.test.js\"",
+    "test:coverage": "tsc -p tsconfig.test.json && node --test --experimental-test-coverage --test-coverage-include=\".test-build/src/**\" --test-coverage-lines=90 --test-coverage-branches=80 --test-coverage-functions=90 \".test-build/test/*.test.js\""
+  },
+  "engines": {
+    "node": ">=24.22.1"
+  },
+  "dependencies": {
+    "typebox": "1.4.3"
+  },
+  "peerDependencies": {
+    "openclaw": ">=2026.11.4"
+  },
+  "devDependencies": {
+    "openclaw": "2026.11.4",
+    "typescript": "~6.0.3"
+  },
+  "openclaw": {
+    "extensions": [
+      "./dist/index.js"
+    ],
+    "compat": {
+      "pluginApi": ">=2026.11.4",
+      "minGatewayVersion": "2026.11.4"
+    },
+    "build": {
+      "openclawVersion": "2026.11.4",
+      "pluginSdkVersion": "2026.11.4"
+    },
+    "install": {
+      "clawhubSpec": "@kitiyeung/openclaw-conch"
+    }
+  }
+}
